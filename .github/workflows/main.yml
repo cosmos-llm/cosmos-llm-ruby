@@ -1,4 +1,4 @@
-name: Durable-LLM CI
+name: Cosmos-LLM CI
 
 on:
   push:

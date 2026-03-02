@@ -1,6 +1,6 @@
-# Enterprise Features for Durable-LLM
+# Enterprise Features for Cosmos-LLM
 
-Durable-LLM offers customized enterprise-grade options designed to meet the needs of large-scale organizations and mission-critical applications. Custom-fit Durable-LLM solutions enhance security, scalability, and reliability for enterprise users.
+Cosmos-LLM offers customized enterprise-grade options designed to meet the needs of large-scale organizations and mission-critical applications. Custom-fit Cosmos-LLM solutions enhance security, scalability, and reliability for enterprise users.
 
 ## Advanced Security
 
@@ -23,7 +23,7 @@ Durable-LLM offers customized enterprise-grade options designed to meet the need
 ## Customization and Integration
 
 - **Custom Model Integration**: Easily integrate your own fine-tuned models or proprietary LLMs.
-- **API Customization**: Tailor the Durable-LLM API to fit your specific enterprise needs.
+- **API Customization**: Tailor the Cosmos-LLM API to fit your specific enterprise needs.
 - **Advanced Webhooks**: Set up complex event-driven workflows with our advanced webhook system.
 
 ## Compliance and Governance

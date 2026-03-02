@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-require 'durable/llm/providers/base'
+require 'cosmos/llm/providers/base'
 
-module Durable
+module Cosmos
   module Llm
     module Providers
-      class MockProvider < Durable::Llm::Providers::Base
+      class MockProvider < Cosmos::Llm::Providers::Base
         def default_api_key
           'mock_api_key'
         end
@@ -41,15 +41,15 @@ module Durable
           when 200..299
             MockResponse.new(response.body)
           when 401
-            raise Durable::Llm::AuthenticationError, 'Mock authentication error'
+            raise Cosmos::Llm::AuthenticationError, 'Mock authentication error'
           when 429
-            raise Durable::Llm::RateLimitError, 'Mock rate limit error'
+            raise Cosmos::Llm::RateLimitError, 'Mock rate limit error'
           when 400..499
-            raise Durable::Llm::InvalidRequestError, 'Mock invalid request error'
+            raise Cosmos::Llm::InvalidRequestError, 'Mock invalid request error'
           when 500..599
-            raise Durable::Llm::ServerError, 'Mock server error'
+            raise Cosmos::Llm::ServerError, 'Mock server error'
           else
-            raise Durable::Llm::APIError, "Mock unexpected response code: #{response.status}"
+            raise Cosmos::Llm::APIError, "Mock unexpected response code: #{response.status}"
           end
         end
 

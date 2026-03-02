@@ -1,13 +1,15 @@
-# Durable-LLM
+# Cosmos-LLM
 
-Durable-LLM is a Ruby gem providing a unified interface for interacting with multiple Large Language Model APIs. It simplifies the integration of AI capabilities into Ruby applications by offering a consistent way to access various LLM providers.
+Cosmos-LLM is a Ruby gem providing a unified interface for interacting with multiple Large Language Model APIs. It simplifies the integration of AI capabilities into Ruby applications by offering a consistent way to access various LLM providers.
+
+Part of the Cosmos LLM series. Enterprise support available from [Durable Programming](https://durableprogramming.com).
 
 ## Installation
 
 Add this line to your application's Gemfile:
 
 ```ruby
-gem 'durable-llm'
+gem 'cosmos-llm'
 ```
 
 And then execute:
@@ -19,7 +21,7 @@ $ bundle install
 Or install it yourself as:
 
 ```bash
-$ gem install durable-llm
+$ gem install cosmos-llm
 ```
 
 ## Quick Start
@@ -27,10 +29,10 @@ $ gem install durable-llm
 ### Simple Completion
 
 ```ruby
-require 'durable-llm'
+require 'cosmos-llm'
 
 # Quick and simple - just provide an API key and model
-client = Durable::Llm.new(:openai, api_key: 'your-api-key', model: 'gpt-4')
+client = Cosmos::Llm.new(:openai, api_key: 'your-api-key', model: 'gpt-4')
 response = client.complete('What is the capital of France?')
 puts response # => "The capital of France is Paris."
 ```
@@ -38,16 +40,16 @@ puts response # => "The capital of France is Paris."
 ### Using Global Configuration
 
 ```ruby
-require 'durable-llm'
+require 'cosmos-llm'
 
 # Configure once, use everywhere
-Durable::Llm.configure do |config|
+Cosmos::Llm.configure do |config|
   config.openai.api_key = 'your-openai-api-key'
   config.anthropic.api_key = 'your-anthropic-api-key'
 end
 
 # Create clients without passing API keys
-client = Durable::Llm.new(:openai, model: 'gpt-4')
+client = Cosmos::Llm.new(:openai, model: 'gpt-4')
 response = client.complete('Hello, world!')
 puts response
 ```
@@ -55,7 +57,7 @@ puts response
 ### Chat Conversations
 
 ```ruby
-client = Durable::Llm.new(:openai, model: 'gpt-4')
+client = Cosmos::Llm.new(:openai, model: 'gpt-4')
 
 response = client.chat(
   messages: [
@@ -69,7 +71,7 @@ puts response.choices.first.message.content
 ### Streaming Responses
 
 ```ruby
-client = Durable::Llm.new(:openai, model: 'gpt-4')
+client = Cosmos::Llm.new(:openai, model: 'gpt-4')
 
 client.stream(messages: [{ role: 'user', content: 'Count to 10' }]) do |chunk|
   content = chunk.dig('choices', 0, 'delta', 'content')
@@ -81,7 +83,7 @@ puts # New line after streaming
 ### Embeddings
 
 ```ruby
-client = Durable::Llm.new(:openai)
+client = Cosmos::Llm.new(:openai)
 
 response = client.embed(
   model: 'text-embedding-ada-002',
@@ -104,7 +106,7 @@ puts "Vector dimensions: #{embedding.length}"
 
 ## Supported Providers
 
-Durable-LLM supports the following LLM providers:
+Cosmos-LLM supports the following LLM providers:
 
 - **OpenAI** - GPT-3.5, GPT-4, GPT-4 Turbo, and embeddings
 - **Anthropic** - Claude 3 (Opus, Sonnet, Haiku)
@@ -126,12 +128,12 @@ Durable-LLM supports the following LLM providers:
 
 ### Environment Variables
 
-Set API keys using environment variables with the `DLLM__` prefix:
+Set API keys using environment variables with the `CLLM__` prefix:
 
 ```bash
-export DLLM__OPENAI__API_KEY=your-openai-key
-export DLLM__ANTHROPIC__API_KEY=your-anthropic-key
-export DLLM__GOOGLE__API_KEY=your-google-key
+export CLLM__OPENAI__API_KEY=your-openai-key
+export CLLM__ANTHROPIC__API_KEY=your-anthropic-key
+export CLLM__GOOGLE__API_KEY=your-google-key
 ```
 
 ### Programmatic Configuration
@@ -140,11 +142,11 @@ Configure API keys and settings in your code:
 
 ```ruby
 # Environment variables (recommended)
-# export DLLM__OPENAI__API_KEY=your-openai-key
-# export DLLM__ANTHROPIC__API_KEY=your-anthropic-key
+# export CLLM__OPENAI__API_KEY=your-openai-key
+# export CLLM__ANTHROPIC__API_KEY=your-anthropic-key
 
 # Or configure programmatically
-Durable::Llm.configure do |config|
+Cosmos::Llm.configure do |config|
   config.openai.api_key = 'sk-...'
   config.anthropic.api_key = 'sk-ant-...'
   config.google.api_key = 'your-google-key'
@@ -152,8 +154,8 @@ Durable::Llm.configure do |config|
 end
 
 # Create clients with automatic configuration
-client = Durable::Llm.new(:openai)  # Uses configured API key
-client = Durable::Llm.new(:anthropic, model: 'claude-3-sonnet-20240229')
+client = Cosmos::Llm.new(:openai)  # Uses configured API key
+client = Cosmos::Llm.new(:anthropic, model: 'claude-3-sonnet-20240229')
 ```
 
 ### Per-Client Configuration
@@ -161,7 +163,7 @@ client = Durable::Llm.new(:anthropic, model: 'claude-3-sonnet-20240229')
 Pass configuration directly when creating a client:
 
 ```ruby
-client = Durable::Llm.new(
+client = Cosmos::Llm.new(
   :openai,
   api_key: 'your-api-key',
   model: 'gpt-4',
@@ -184,7 +186,7 @@ Creates a new LLM client for the specified provider.
   - `:api_key` - API key for authentication
   - Other provider-specific options
 
-**Returns:** `Durable::Llm::Client` instance
+**Returns:** `Cosmos::Llm::Client` instance
 
 #### `complete(text, opts = {})`
 
@@ -200,7 +202,7 @@ Performs a simple text completion with minimal configuration.
 
 **Example:**
 ```ruby
-client = Durable::Llm.new(:openai, model: 'gpt-4')
+client = Cosmos::Llm.new(:openai, model: 'gpt-4')
 response = client.complete('Explain quantum computing in one sentence')
 puts response
 ```
@@ -275,20 +277,20 @@ embeddings = response.data.map(&:embedding)
 
 ## CLI Tool
 
-Durable-LLM includes a command-line tool (`dllm`) for quick interactions:
+Cosmos-LLM includes a command-line tool (`cllm`) for quick interactions:
 
 ```bash
 # One-shot completion
-$ dllm prompt "What is Ruby?" -m gpt-3.5-turbo
+$ cllm prompt "What is Ruby?" -m gpt-3.5-turbo
 
 # Interactive chat
-$ dllm chat -m gpt-4
+$ cllm chat -m gpt-4
 
 # List available models
-$ dllm models
+$ cllm models
 
 # Manage conversations
-$ dllm conversations
+$ cllm conversations
 ```
 
 ## Advanced Usage
@@ -296,7 +298,7 @@ $ dllm conversations
 ### Fluent API with Method Chaining
 
 ```ruby
-client = Durable::Llm.new(:openai, model: 'gpt-3.5-turbo')
+client = Cosmos::Llm.new(:openai, model: 'gpt-3.5-turbo')
 
 # Chain configuration methods for cleaner code
 result = client
@@ -313,23 +315,23 @@ puts result
 Extract information from responses easily:
 
 ```ruby
-require 'durable-llm'
+require 'cosmos-llm'
 
 response = client.chat(messages: [{ role: 'user', content: 'Hello!' }])
 
 # Extract content directly
-content = Durable::Llm::ResponseHelpers.extract_content(response)
+content = Cosmos::Llm::ResponseHelpers.extract_content(response)
 
 # Get token usage
-tokens = Durable::Llm::ResponseHelpers.token_usage(response)
+tokens = Cosmos::Llm::ResponseHelpers.token_usage(response)
 puts "Used #{tokens[:total_tokens]} tokens"
 
 # Check why the response finished
-reason = Durable::Llm::ResponseHelpers.finish_reason(response)
+reason = Cosmos::Llm::ResponseHelpers.finish_reason(response)
 puts "Finished: #{reason}"
 
 # Estimate cost
-cost = Durable::Llm::ResponseHelpers.estimate_cost(response)
+cost = Cosmos::Llm::ResponseHelpers.estimate_cost(response)
 puts "Estimated cost: $#{cost}"
 ```
 
@@ -339,19 +341,19 @@ Discover and compare providers:
 
 ```ruby
 # Find which provider supports a model
-provider = Durable::Llm::ProviderUtilities.provider_for_model('gpt-4')
+provider = Cosmos::Llm::ProviderUtilities.provider_for_model('gpt-4')
 # => :openai
 
 # List all available providers
-providers = Durable::Llm::ProviderUtilities.available_providers
+providers = Cosmos::Llm::ProviderUtilities.available_providers
 # => [:openai, :anthropic, :google, ...]
 
 # Check provider capabilities
-Durable::Llm::ProviderUtilities.supports_capability?(:openai, :streaming)
+Cosmos::Llm::ProviderUtilities.supports_capability?(:openai, :streaming)
 # => true
 
 # Get all provider info
-info = Durable::Llm::ProviderUtilities.all_provider_info
+info = Cosmos::Llm::ProviderUtilities.all_provider_info
 ```
 
 ### Fallback Chains for Resilience
@@ -360,7 +362,7 @@ Create robust systems with automatic fallback:
 
 ```ruby
 # Execute with fallback providers
-result = Durable::Llm::ProviderUtilities.complete_with_fallback(
+result = Cosmos::Llm::ProviderUtilities.complete_with_fallback(
   'What is Ruby?',
   providers: [:openai, :anthropic, :google],
   model_map: {
@@ -378,10 +380,10 @@ puts result
 Quick access without module qualification:
 
 ```ruby
-require 'durable-llm'
+require 'cosmos-llm'
 
 # Quick client creation
-client = DLLM(:openai, model: 'gpt-4')
+client = CLLM(:openai, model: 'gpt-4')
 
 # One-liner completions
 result = LlmComplete('Hello!', model: 'gpt-4')
@@ -398,7 +400,7 @@ models = LlmModels(:openai)
 ### Custom Timeout
 
 ```ruby
-client = Durable::Llm.new(
+client = Cosmos::Llm.new(
   :openai,
   model: 'gpt-4',
   timeout: 120  # 2 minutes
@@ -411,7 +413,7 @@ Some providers support additional options:
 
 ```ruby
 # Azure OpenAI with custom endpoint
-client = Durable::Llm.new(
+client = Cosmos::Llm.new(
   :azureopenai,
   api_key: 'your-key',
   endpoint: 'https://your-resource.openai.azure.com',
@@ -423,17 +425,17 @@ client = Durable::Llm.new(
 
 ```ruby
 # Get list of available models for a provider
-models = Durable::Llm.models(:openai)
+models = Cosmos::Llm.models(:openai)
 puts models.inspect
 
 # Or using provider utilities
-models = Durable::Llm::ProviderUtilities.models_for_provider(:anthropic)
+models = Cosmos::Llm::ProviderUtilities.models_for_provider(:anthropic)
 ```
 
 ### Cloning Clients with Different Settings
 
 ```ruby
-base_client = Durable::Llm.new(:openai, model: 'gpt-3.5-turbo')
+base_client = Cosmos::Llm.new(:openai, model: 'gpt-3.5-turbo')
 
 # Create variant clients for different use cases
 fast_client = base_client.clone_with(model: 'gpt-3.5-turbo')
@@ -449,9 +451,9 @@ analysis = powerful_client.complete('Analyze in depth: ...')
 ### Building a Simple Chatbot
 
 ```ruby
-require 'durable-llm'
+require 'cosmos-llm'
 
-client = Durable::Llm.new(:openai, model: 'gpt-4')
+client = Cosmos::Llm.new(:openai, model: 'gpt-4')
 conversation = [{ role: 'system', content: 'You are a helpful assistant.' }]
 
 loop do
@@ -462,7 +464,7 @@ loop do
   conversation << { role: 'user', content: user_input }
 
   response = client.chat(messages: conversation)
-  assistant_message = Durable::Llm::ResponseHelpers.extract_content(response)
+  assistant_message = Cosmos::Llm::ResponseHelpers.extract_content(response)
 
   conversation << { role: 'assistant', content: assistant_message }
   puts "Assistant: #{assistant_message}"
@@ -472,7 +474,7 @@ end
 ### Multi-Provider Text Analysis
 
 ```ruby
-require 'durable-llm'
+require 'cosmos-llm'
 
 text = "Ruby is a dynamic, open source programming language with a focus on simplicity and productivity."
 
@@ -483,7 +485,7 @@ providers = {
 }
 
 results = providers.map do |provider, model|
-  client = Durable::Llm.new(provider, model: model)
+  client = Cosmos::Llm.new(provider, model: model)
   response = client.complete("Summarize this in 5 words: #{text}")
 
   { provider: provider, model: model, summary: response }
@@ -497,9 +499,9 @@ end
 ### Batch Processing with Progress Tracking
 
 ```ruby
-require 'durable-llm'
+require 'cosmos-llm'
 
-client = Durable::Llm.new(:openai, model: 'gpt-3.5-turbo')
+client = Cosmos::Llm.new(:openai, model: 'gpt-3.5-turbo')
 
 texts = [
   "Ruby is elegant",
@@ -514,8 +516,8 @@ results = texts.map.with_index do |text, i|
     messages: [{ role: 'user', content: "Expand on: #{text}" }]
   )
 
-  content = Durable::Llm::ResponseHelpers.extract_content(response)
-  tokens = Durable::Llm::ResponseHelpers.token_usage(response)
+  content = Cosmos::Llm::ResponseHelpers.extract_content(response)
+  tokens = Cosmos::Llm::ResponseHelpers.token_usage(response)
 
   {
     input: text,
@@ -531,10 +533,10 @@ puts "\nProcessed #{results.length} texts using #{total_tokens} tokens"
 ### Sentiment Analysis with Error Handling
 
 ```ruby
-require 'durable-llm'
+require 'cosmos-llm'
 
 def analyze_sentiment(text)
-  client = Durable::Llm.new(:openai, model: 'gpt-4')
+  client = Cosmos::Llm.new(:openai, model: 'gpt-4')
 
   prompt = <<~PROMPT
     Analyze the sentiment of this text and respond with only one word:
@@ -545,11 +547,11 @@ def analyze_sentiment(text)
 
   response = client.complete(prompt)
   response.strip.downcase
-rescue Durable::Llm::RateLimitError => e
+rescue Cosmos::Llm::RateLimitError => e
   puts "Rate limited, waiting..."
   sleep 5
   retry
-rescue Durable::Llm::APIError => e
+rescue Cosmos::Llm::APIError => e
   puts "API error: #{e.message}"
   'unknown'
 end
@@ -569,9 +571,9 @@ end
 ### Code Generation Assistant
 
 ```ruby
-require 'durable-llm'
+require 'cosmos-llm'
 
-client = Durable::Llm.new(:openai, model: 'gpt-4')
+client = Cosmos::Llm.new(:openai, model: 'gpt-4')
 
 def generate_code(description)
   prompt = <<~PROMPT
@@ -594,9 +596,9 @@ puts code
 ### Streaming Real-Time Translation
 
 ```ruby
-require 'durable-llm'
+require 'cosmos-llm'
 
-client = Durable::Llm.new(:openai, model: 'gpt-4')
+client = Cosmos::Llm.new(:openai, model: 'gpt-4')
 
 def translate_streaming(text, target_language)
   messages = [{
@@ -618,13 +620,13 @@ translate_streaming("The weather is nice today.", "French")
 
 ## Acknowledgements
 
-Thank you to the lite-llm and llm.datasette.io projects for their hard work, which was invaluable to this project. The dllm command line tool is patterned after the llm tool, though not as full-featured (yet).
+Thank you to the lite-llm and llm.datasette.io projects for their hard work, which was invaluable to this project. The cllm command line tool is patterned after the llm tool, though not as full-featured (yet).
 
 The streaming jsonl code is from the ruby-openai repo; many thanks for their hard work.
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/durableprogramming/durable-llm.
+Bug reports and pull requests are welcome on GitHub at https://github.com/cosmos-llm/cosmos-llm-ruby.
 
 ## License
 
